@@ -10,7 +10,7 @@
     "arsimplemachines:electrolyzer_controller",
     "arsimplemachines:cutting_machine_controller",
     "arsimplemachines:saw_blade_assembly",
-    "arsimplemachines:fluid_converter_controller"
-
+    "arsimplemachines:fluid_converter_controller",
+    "arsimplemachines:obj_test"
   ]
 }

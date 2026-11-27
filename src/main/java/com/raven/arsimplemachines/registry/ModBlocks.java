@@ -20,6 +20,10 @@ public class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS =
             DeferredRegister.createBlocks(ArSimpleMachines.MODID);
 
+    public static final DeferredBlock<Block> OBJ_TEST =
+            BLOCKS.register("obj_test",
+                    ObjTestBlock::new);
+
     // -------------------------
     // GAS CHARGE PAD
     // -------------------------
@@ -115,7 +119,7 @@ public class ModBlocks {
     public static final DeferredBlock<Block> CRYSTALLIZER_CONTROLLER =
             BLOCKS.register("crystallizer_controller",
                     () -> new CrystallizerControllerBlock(
-                            Block.Properties.of()
+                            BlockBehaviour.Properties.of()
                                     .strength(3.0f)
                                     .noOcclusion()
                     ));

@@ -13,7 +13,7 @@
       "name": "Structure",
       "multiblock": {
         "mapping": {
-          "0": "arsimplemachines:electric_arc_furnace_controller",
+          "0": "arsimplemachines:electric_arc_furnace_controller[facing=west]",
           "B": "arsimplemachines:blast_brick",
           "I": "arlib:block_item_input_block",
           "O": "arlib:block_item_output_block",
@@ -43,17 +43,17 @@
             "BBBBB"
           ],
           [
-            "BB0BB",
-            "I   O",
-            "I   O",
-            "I   O",
+            "BBBBB",
+            "B   B",
+            "B   B",
+            "B   B",
             "BBBBB"
           ],
           [
-            "BBBBB",
-            "BBBBB",
-            "BBBBB",
-            "BBBBB",
+            "BB0BB",
+            "IBBBO",
+            "IBBBO",
+            "IBBBO",
             "BBBBB"
           ]
         ]

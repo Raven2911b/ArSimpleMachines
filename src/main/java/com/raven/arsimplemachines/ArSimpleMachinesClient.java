@@ -8,6 +8,9 @@ import com.raven.arsimplemachines.blockentityrenderers.LatheRenderer;
 import com.raven.arsimplemachines.blockentityrenderers.PrecisionAssemblerRenderer;
 import com.raven.arsimplemachines.blockentityrenderers.RollingRenderer;
 import com.raven.arsimplemachines.blockentityrenderers.FluidConverterRenderer;
+import com.raven.arsimplemachines.blockentityrenderers.ObjTestRenderer;
+import com.raven.arsimplemachines.blockentityrenderers.ElectricArcFurnaceRenderer;
+
 import com.raven.arsimplemachines.hud.SpaceSuitHud;
 import com.raven.arsimplemachines.registry.ModBlockEntities;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
@@ -35,6 +38,8 @@ public class ArSimpleMachinesClient {
         BlockEntityRenderers.register(ModBlockEntities.CUTTING_MACHINE_CONTROLLER.get(), CuttingMachineRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.PRECISION_ASSEMBLER_CONTROLLER.get(), PrecisionAssemblerRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.FLUID_CONVERTER_CONTROLLER.get(), FluidConverterRenderer::new);
+        BlockEntityRenderers.register(ModBlockEntities.OBJ_TEST.get(), ObjTestRenderer::new);
+        BlockEntityRenderers.register(ModBlockEntities.ELECTRIC_ARC_FURNACE_CONTROLLER.get(),ElectricArcFurnaceRenderer::new);
     }
 
     @SubscribeEvent

@@ -15,6 +15,16 @@ public class ModBlockEntities {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ArSimpleMachines.MODID);
 
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ObjTestBlockEntity>>
+            OBJ_TEST = BLOCK_ENTITIES.register(
+            "obj_test",
+            () -> BlockEntityType.Builder.of(
+                    ObjTestBlockEntity::new,
+                    ModBlocks.OBJ_TEST.get()
+            ).build(null)
+    );
+
     // -------------------------
     // GAS CHARGE PAD
     // -------------------------

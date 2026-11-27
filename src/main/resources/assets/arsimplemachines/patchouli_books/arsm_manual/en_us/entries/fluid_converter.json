@@ -13,7 +13,7 @@
       "name": "Structure",
       "multiblock": {
         "mapping": {
-          "0": "arsimplemachines:fluid_converter_controller",
+          "0": "arsimplemachines:fluid_converter_controller[facing=west]",
           "I": "arlib:block_fluid_input_block",
           "E": "arlib:block_energy_input_block",
           "O": "arlib:block_fluid_output_block"

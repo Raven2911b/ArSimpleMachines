@@ -1,0 +1,12 @@
+{
+  "type": "arsimplemachines:electric_arc_furnace",
+  "item_tags": [
+    { "tag": "c:ores/iron_ore", "count": 1 }
+  ],
+
+  "item_outputs": [
+    { "item": "minecraft:iron_ingot", "count": 2 }
+  ],
+  "processing_time": 300,
+  "energy_per_tick": 10
+}

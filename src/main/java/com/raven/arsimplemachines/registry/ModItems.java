@@ -13,6 +13,11 @@ public class ModItems {
     public static final DeferredRegister.Items ITEMS =
             DeferredRegister.createItems(ArSimpleMachines.MODID);
 
+    public static final DeferredItem<BlockItem> OBJ_TEST =
+            ITEMS.registerSimpleBlockItem(
+                    "obj_test",
+                    ModBlocks.OBJ_TEST
+            );
     // -------------------------
     // GAS CHARGE PAD
     // -------------------------

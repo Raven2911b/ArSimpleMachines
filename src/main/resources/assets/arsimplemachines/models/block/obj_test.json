@@ -1,0 +1,10 @@
+{
+  "loader": "neoforge:obj",
+  "model": "arsimplemachines:models/block/obj/obj_test.obj",
+  "flip-v": true,
+  "textures": {
+    "particle": "arsimplemachines:block/blastbrick2",
+    "Brick": "arsimplemachines:block/blastbrick2",
+    "#texture0": "arsimplemachines:block/blastbrick2"
+  }
+}

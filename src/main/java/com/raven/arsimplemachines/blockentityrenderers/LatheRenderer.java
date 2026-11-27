@@ -68,7 +68,6 @@ public class LatheRenderer implements BlockEntityRenderer<LatheControllerBlockEn
         Direction facing = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
 
         VertexConsumer vc = buffer.getBuffer(Static.ENTITY_SOLID_TRIANGLES.apply(TEX));
-
         poseStack.pushPose();
 
         poseStack.translate(0.5, 0.0, 0.5);

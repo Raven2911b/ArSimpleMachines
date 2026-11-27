@@ -59,7 +59,7 @@ public class ElectricArcFurnaceScreen extends AbstractContainerScreen<ElectricAr
 
         boolean lowEnergy = (maxEnergy > 0 && energy < (maxEnergy * 0.15));
 
-        gfx.drawString(this.font, "ARC FURNACE", leftPos + 65, topPos + 5, 0x404040, false);
+        gfx.drawString(this.font, "ᴀʀᴄ ꜰᴜʀɴᴀᴄᴇ", leftPos + 64, topPos + 5, 0x404040, false);
 
         // -------------------------
         // POWER BAR
@@ -123,6 +123,15 @@ public class ElectricArcFurnaceScreen extends AbstractContainerScreen<ElectricAr
                 );
             }
         }
+        int slotU = 177;
+        int slotV = 0;
+
+        gfx.blit(GUI_TEXTURE, leftPos + 40, topPos + 35, slotU, slotV, 18, 18);
+        gfx.blit(GUI_TEXTURE, leftPos + 118, topPos + 35, slotU, slotV, 18, 18);
+
+        gfx.drawString(this.font, "ɪɴ", leftPos + 43, topPos + 25, 0x404040, false);
+        gfx.drawString(this.font, "ᴏᴜᴛ", leftPos + 118, topPos + 25, 0x404040, false);
+
 
         // -------------------------
         // STATUS MESSAGE

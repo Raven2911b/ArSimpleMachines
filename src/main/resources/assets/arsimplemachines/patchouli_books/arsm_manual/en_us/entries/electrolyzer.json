@@ -13,7 +13,7 @@
       "name": "Structure",
       "multiblock": {
         "mapping": {
-          "0": "arsimplemachines:electrolyzer_controller",
+          "0": "arsimplemachines:electrolyzer_controller[facing=west]",
           "E": "arlib:block_energy_input_block",
           "S": "arlib:block_structure_block",
           "I": "arlib:block_fluid_input_block",

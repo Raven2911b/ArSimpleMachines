@@ -177,19 +177,19 @@ public class ArSimpleMachines {
                     },
                     // Layer 1
                     {
-                            {'B', 'B',  'C',  'B', 'B'},
-                            {'I', null, null, null, 'O'},
-                            {'I', null, null, null, 'O'},
-                            {'I', null, null, null, 'O'},
+                            {'B', 'B',  'B',  'B', 'B'},
+                            {'B', null, null, null, 'B'},
+                            {'B', null, null, null, 'B'},
+                            {'B', null, null, null, 'B'},
                             {'B', 'B',  'B',  'B', 'B'}
                     },
 
                     // Layer 0
                     {
-                            {'B','B','B','B','B'},
-                            {'B','B','B','B','B'},
-                            {'B','B','B','B','B'},
-                            {'B','B','B','B','B'},
+                            {'B','B','C','B','B'},
+                            {'I','B','B','B','O'},
+                            {'I','B','B','B','O'},
+                            {'I','B','B','B','O'},
                             {'B','B','B','B','B'}
                     }
             };

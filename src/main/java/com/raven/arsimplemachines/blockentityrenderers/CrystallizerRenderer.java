@@ -57,15 +57,10 @@ public class CrystallizerRenderer implements BlockEntityRenderer<CrystallizerCon
                     .setWriteMaskState(RenderStateShard.COLOR_WRITE)
                     .createCompositeState(true)
     );
-
-
-
     static {
         try {
-            ResourceLocation objPath = ResourceLocation.fromNamespaceAndPath(
-                    ArSimpleMachines.MODID,
-                    "models/block/obj/crystallizer_multiblock.obj"
-            );
+            ResourceLocation objPath = ResourceLocation.fromNamespaceAndPath
+                    (ArSimpleMachines.MODID,"models/block/obj/crystallizer_multiblock.obj");
 
             model = new WavefrontObject(objPath);
 
@@ -129,10 +124,8 @@ public class CrystallizerRenderer implements BlockEntityRenderer<CrystallizerCon
             poseStack.translate(0.0, -1.0f, 0.0);
         } else {
             float progress = be.renderData.recipeProgressClient;
-
             float minY = -0.7f;
             float maxY = 0.0f;
-
             float bob;
 
             if (progress <= 0.15f) {
@@ -149,16 +142,14 @@ public class CrystallizerRenderer implements BlockEntityRenderer<CrystallizerCon
                 float t = (progress - 0.85f) / 0.15f;  // 0 → 1
                 bob = maxY - t * (maxY - minY);
             }
-
             poseStack.translate(0.0, bob, 0.0);
-
         }
 
         model.renderPart("Liquid_Mesh", poseStack, vc1, light, overlay);
 
         // ============================================================
-// FLOATING ITEM ICONS (3 copies of the same item)
-// ============================================================
+        // FLOATING ITEM ICONS (3 copies of the same item)
+        // ============================================================
 
         ItemStack output = be.renderData.outputItem;
         if (!output.isEmpty()) {
@@ -190,7 +181,6 @@ public class CrystallizerRenderer implements BlockEntityRenderer<CrystallizerCon
 
             poseStack.popPose();
 
-
             // ---------- ITEM 2 (center) ----------
             poseStack.pushPose();
 
@@ -213,7 +203,6 @@ public class CrystallizerRenderer implements BlockEntityRenderer<CrystallizerCon
             );
 
             poseStack.popPose();
-
 
             // ---------- ITEM 3 (right) ----------
             poseStack.pushPose();
@@ -238,11 +227,7 @@ public class CrystallizerRenderer implements BlockEntityRenderer<CrystallizerCon
 
             poseStack.popPose();
         }
-
-
         poseStack.popPose(); // CLOSE LIQUID TRANSFORM
-
-
     }
 
     @Override

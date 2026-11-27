@@ -13,7 +13,8 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.SlotItemHandler;
 public class ElectricArcFurnaceMenu extends AbstractContainerMenu {
 
     private ElectricArcFurnaceControllerBlockEntity blockEntity;
@@ -42,8 +43,33 @@ public class ElectricArcFurnaceMenu extends AbstractContainerMenu {
             this.blockEntity = null;
         }
 
-        // ❌ REMOVE MACHINE SLOTS — EAF uses external input/output blocks only
-        // (no SlotItemHandler, no dummy slots)
+        if (blockEntity != null) {
+
+            var inputs = blockEntity.getInputHandlers();
+            var outputs = blockEntity.getOutputHandlers();
+
+            if (!inputs.isEmpty()) {
+                this.addSlot(
+                        new SlotItemHandler(
+                                inputs.get(0),
+                                0,
+                                40,
+                                35
+                        )
+                );
+            }
+
+            if (!outputs.isEmpty()) {
+                this.addSlot(
+                        new SlotItemHandler(
+                                outputs.get(0),
+                                0,
+                                118,
+                                35
+                        )
+                );
+            }
+        }
 
         addPlayerInventory(playerInv);
         addPlayerHotbar(playerInv);
@@ -60,27 +86,47 @@ public class ElectricArcFurnaceMenu extends AbstractContainerMenu {
 
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
-        ItemStack retStack = ItemStack.EMPTY;
 
+        ItemStack ret = ItemStack.EMPTY;
         Slot slot = this.slots.get(index);
-        if (slot == null || !slot.hasItem()) return ItemStack.EMPTY;
+
+        if (slot == null || !slot.hasItem()) {
+            return ItemStack.EMPTY;
+        }
 
         ItemStack stack = slot.getItem();
-        retStack = stack.copy();
+        ret = stack.copy();
 
-        // Player inventory (0–35) → hotbar (36–44)
-        if (index < 36) {
-            if (!this.moveItemStackTo(stack, 36, 45, false)) return ItemStack.EMPTY;
+        // Machine slots
+        if (index == 0 || index == 1) {
+
+            if (!moveItemStackTo(
+                    stack,
+                    2,
+                    this.slots.size(),
+                    true)) {
+                return ItemStack.EMPTY;
+            }
+
+        } else {
+
+            // Player -> machine input
+            if (!moveItemStackTo(
+                    stack,
+                    0,
+                    1,
+                    false)) {
+                return ItemStack.EMPTY;
+            }
         }
-        // Hotbar → player inventory
-        else {
-            if (!this.moveItemStackTo(stack, 0, 36, false)) return ItemStack.EMPTY;
+
+        if (stack.isEmpty()) {
+            slot.set(ItemStack.EMPTY);
+        } else {
+            slot.setChanged();
         }
 
-        if (stack.isEmpty()) slot.set(ItemStack.EMPTY);
-        else slot.setChanged();
-
-        return retStack;
+        return ret;
     }
 
     private void addPlayerInventory(Inventory playerInv) {
