@@ -4,19 +4,27 @@ import advRocketry.Items.ItemPortablePressureTank;
 import advRocketry.SpaceSuit.ChestPlate;
 import advRocketry.SpaceSuit.ISpaceSuitInventory;
 import advRocketry.SpaceSuit.SpaceSuit;
+import advRocketry.Items.ItemAtmAnalyzer;
+import advRocketry.LifeSupport.LifeSupportSystem;
+import advRocketry.Dimension.DimensionManager;
+import advRocketry.Dimension.PlanetDimension;
+import advRocketry.Dimension.SpaceStationDimension;
+import net.minecraft.core.BlockPos;
+import com.raven.arsimplemachines.ArSimpleMachines;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 public final class SpaceSuitHud {
-    private static final int BAR_W = 64;
-    private static final int BAR_H = 10;
+
 
     private SpaceSuitHud() {}
+    private static final ResourceLocation HUD = ResourceLocation.fromNamespaceAndPath(ArSimpleMachines.MODID,"textures/gui/rockethud.png");
 
     public static void render(GuiGraphics graphics, DeltaTracker deltaTracker) {
         Minecraft mc = Minecraft.getInstance();
@@ -35,10 +43,133 @@ public final class SpaceSuitHud {
         int hydrogenMax = getHydrogenCapacity(chest, mc);
 
         int x = 10;
-        int y = mc.getWindow().getGuiScaledHeight() - 40;
+        int y = mc.getWindow().getGuiScaledHeight() - 80;
+        boolean hasAnalyzer =  mc.player.getOffhandItem().getItem() instanceof ItemAtmAnalyzer;
+        // Draw HUD texture first
+        graphics.blit(HUD,x,y,23,0,94, 17,256,256);;
+        graphics.blit(HUD,x,y + 20,23,34,94,17,256,256);
 
-        drawBar(graphics, x + 6, y + 6, BAR_W, BAR_H, oxygenValue, oxygenMax, 0x7F5DD6FF, 0xFF5DD6FF);
-        drawBar(graphics, x + 6, y + 18, BAR_W, BAR_H, hydrogenValue, hydrogenMax, 0x7F8EF4A1, 0xFF8EF4A1);
+        // Oxygen fill
+        float oxygenPct = oxygenMax > 0
+                ? oxygenValue / (float) oxygenMax
+                : 0F;
+
+        int oxygenFill = Math.max(0, (int)(80 * oxygenPct));
+
+        // Always draw the bar if there is oxygen
+        if (oxygenFill > 0) {
+            graphics.fill(
+                    x + 1,
+                    y + 1,
+                    x + oxygenFill,
+                    y + 16,
+                    0xAADD88AA
+            );
+        }
+
+        // Then draw warning if low
+        if (oxygenPct > 0.10F) {
+            graphics.drawString(
+                    mc.font,
+                    "O₂ Level: " + (int) (oxygenPct * 100) + "%",
+                    x + 8,
+                    y + 4,
+                    0xFFFFFFFF,
+                    false
+            );
+        } else {
+            boolean showWarning = true;
+            if (mc.level != null) {
+                showWarning = (mc.level.getGameTime() % 20) < 10;
+            }
+
+            if (showWarning) {
+                graphics.drawString(
+                        mc.font,
+                        "⚠ OXYGEN ⚠",
+                        x + 4,
+                        y + 5,
+                        0xFFFF5555,
+                        false
+                );
+            }
+        }
+        // Hydrogen fill
+        float hydrogenPct = hydrogenMax > 0
+                ? hydrogenValue / (float) hydrogenMax
+                : 0F;
+
+        int hydrogenFill = Math.max(0, (int)(80 * hydrogenPct));
+        if (hydrogenFill > 0) {
+            graphics.fill(
+                    x + 1,
+                    y + 21,
+                    x + hydrogenFill,
+                    y + 36,
+                    0xAA7FB6FF
+            );
+        }
+
+        if (hydrogenPct > 0.10F) {
+            graphics.drawString(
+                    mc.font,
+                    "H Level: " + (int) (hydrogenPct * 100) + "%",
+                    x + 9,
+                    y + 24,
+                    0xFFFFFFFF,
+                    false
+            );
+        } else {
+            boolean showWarning = true;
+            if (mc.level != null) {
+                showWarning = (mc.level.getGameTime() % 20) < 10;
+            }
+
+            if (showWarning) {
+                graphics.drawString(
+                        mc.font,
+                        "⚠ HYDROGEN ⚠",
+                        x + 2,
+                        y + 25,
+                        0xFFFF5555,
+                        false
+                );
+            }
+        }
+        if (hasAnalyzer) {
+
+            boolean safe = false;
+
+            advRocketry.Dimension.Dimension dim =
+                    DimensionManager.INSTANCE_SERVER.get(
+                            mc.level.dimension().location());
+
+            if (dim instanceof SpaceStationDimension) {
+
+                BlockPos pos = mc.player.blockPosition();
+
+                boolean pressure =
+                        LifeSupportSystem.isPressurized(mc.level, pos);
+
+                boolean oxygen =
+                        LifeSupportSystem.isOxygenSupplied(mc.level, pos);
+
+                safe = pressure && oxygen;
+
+            } else if (dim instanceof PlanetDimension planet) {
+
+                safe = planet.getSurvivalProblems().isEmpty();
+            }
+
+            graphics.drawString(
+                    mc.font,
+                    safe ? "ATM: SAFE" : "ATM: UNSAFE",
+                    x,
+                    y - 12,
+                    safe ? 0xFF55FF55 : 0xFFFF5555,
+                    false
+            );
+        }
     }
 
     private static boolean hasFullSuit(Minecraft mc) {
@@ -90,12 +221,4 @@ public final class SpaceSuitHud {
         return total;
     }
 
-    private static void drawBar(GuiGraphics graphics, int x, int y, int w, int h, int value, int max, int fillColour, int accentColour) {
-        int safeMax = Math.max(1, max);
-        int fillW = max > 0 ? (int) ((value / (float) safeMax) * w) : 0;
-
-        graphics.fill(x, y, x + w, y + h, 0x33000000);
-        graphics.fill(x + 1, y + 1, x + 1 + fillW, y + h - 1, fillColour);
-        graphics.fill(x + 1, y + 1, x + w - 1, y + 2, accentColour);
-    }
 }

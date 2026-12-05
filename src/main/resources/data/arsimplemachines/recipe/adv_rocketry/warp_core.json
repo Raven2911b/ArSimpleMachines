@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TAT",
+    "SCS",
+    "TAT"
+  ],
+  "key": {
+    "S": { "tag": "c:plates/steel" },
+    "C": { "item": "arlib:block_coilcopper" },
+    "T": { "tag": "c:plates/titanium" },
+    "A": { "item": "arsimplemachines:advanced_circuit" }
+  },
+  "result": {
+    "id": "adv_rocketry:warp_core",
+    "count": 1
+  }
+}

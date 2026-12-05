@@ -3,19 +3,19 @@
 
   "input": {
     "id": "minecraft:water",
-    "amount": 2
+    "amount": 200
   },
 
   "outputA": {
     "id": "adv_rocketry:hydrogen",
-    "amount": 1
+    "amount": 100
   },
 
   "outputB": {
     "id": "adv_rocketry:oxygen",
-    "amount": 1
+    "amount": 100
   },
 
-  "processing_time": 200,
+  "processing_time": 20,
   "energy_per_tick": 50
 }

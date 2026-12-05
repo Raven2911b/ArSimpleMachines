@@ -15,6 +15,6 @@
 
   "fluid_outputs": [],
 
-  "processing_time": 7000,
+  "processing_time": 500,
   "energy_per_tick": 20
 }

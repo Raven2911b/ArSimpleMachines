@@ -12,8 +12,8 @@
   "block.arsimplemachines.fluid_converter_controller": "Fluid Converter Controller",
 
   "block.arsimplemachines.gas_charge_pad": "Gas Charge Pad",
-
-
+  "block.arlib.block_placeholder": "",
+  "entity.adv_rocketry.rocket": "Rocket",
   "item.arsimplemachines.aluminum_ingot": "Aluminum Ingot",
   "item.arsimplemachines.aluminum_nugget": "Aluminum Nugget",
   "item.arsimplemachines.aluminum_plate": "Aluminum Plate",

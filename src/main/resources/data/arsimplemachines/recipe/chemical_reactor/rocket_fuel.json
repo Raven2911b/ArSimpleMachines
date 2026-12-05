@@ -2,18 +2,18 @@
   "type": "arsimplemachines:chemical",
 
   "fluidA_tags": [
-    { "tag": "arsimplemachines:hydrogen", "amount": 1000 }
+    { "tag": "arsimplemachines:hydrogen", "amount": 100 }
   ],
 
   "fluidB_tags": [
-    { "tag": "arsimplemachines:oxygen", "amount": 1000 }
+    { "tag": "arsimplemachines:oxygen", "amount": 100 }
   ],
 
   "output": {
     "id": "adv_rocketry:rocket_fuel",
-    "amount": 1000
+    "amount": 100
   },
 
-  "processing_time": 400,
+  "processing_time": 40,
   "energy_per_tick": 50
 }

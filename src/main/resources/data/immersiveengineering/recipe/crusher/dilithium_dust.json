@@ -1,0 +1,12 @@
+{
+  "type": "immersiveengineering:crusher",
+  "input": {
+    "item": "adv_rocketry:dilithium_ore"
+  },
+  "result": {
+    "count": 4,
+    "id": "arsimplemachines:dilithium_dust"
+  },
+
+  "energy": 2400
+}
